@@ -1,0 +1,52 @@
+# Lupapalvelu selvitys
+
+## Tässä on minun tekemäni selvitys lupapalvelu.fi-sivustosta
+
+# Johdanto
+Tämä on selvitys Lupapiste.fi sivuston testausjärjestelyistä. Tämän selvityksen teossa ollaan käytetty apuna sivuston avointa lähdekoodia, mikä löytyy osoitteesta https://github.com/lupapiste/lupapiste. Selvityksen on tehnyt Juuso Jokio.
+
+## Robot framework
+
+Lupapiste.fi –sivuston testauksessa on käytetty robot framework nimistä automaatio testaustyökalua. Tällä työkalulla on saatu tehtyä testitapauksia 44 kappaletta. Näissä testeissä on myös käytetty Selenium2Library- nimistä kirjastoa. common_resource.robot tiedostosta näkyy, että testauksessa käytetty selain on ollut Mozilla Firefox, sekä palvelin on toiminnassa osoitteessa http://localhost:8000. Tämän voimme päätellä muuttujista mitkä ovat kirjattu tiedostossa ensimmäisenä. Tämä tiedosto on yksi tärkeimmistä tiedostoista automaatiotestauksessa, sillä tänne tehdyt avainsanat toimivat kaikissa testeissä, kunhan niihin viitataan tiedoston alussa. Avainsanat kirjoitetaan resource tiedostoon, josta jokaiselle avainsanalle tehdään oma toiminnallisuus. Tämän ansiosta testaus nopeutuu, kun samoja asioita ei tarvitse kirjoittaa moneen kertaan, vaan pystyy suorittamaan halutun testin pelkän avainsanan avulla.
+
+## Testitapaus Login ja Logout
+ Robot kansioon sisällä on eritelty testitapauksia eri kansioihin. Esimerkiksi login kansion sisällä on kaksi eri yksikkötestiä, jotka on koottu login nimiseen testitapaukseen. Login-kansio sisältää login ja logout testit, sekä wordpressin kautta kirjautumisen. Näissä testeissä testataan, miten kirjautuminen tapahtuu ja robot frameworkin ansiosta sitä ei tarvitse manuaalisesti itse testata vaan tämä tapahtuu automaattisesti. Testissä myös kokeillaan laittamaan vääriä arvoja salasana ja käyttäjä -kenttiin. Testin lopussa tapahtuu teardown. Testin lopussa siivotaan kaikki tehdyt muutokset ja palautetaan sivu siihen tilaan mikä se oli ennen testaamisen alkua. Testin suorittamisen jälkeen robot framework tekee tiedoston, mihin on kirjattu testien tulokset. Testit kirjataan yksikkötestien mukaan joko hyväksytty tai hylätty leimalla. Testin lopussa testitapaus hyväksytään tai hylätään. Testitapaus voidaan hyväksyä, vaikka jotkut yksikkötestit olisivat saaneet arvosanan hylätty. Onkin tavallista, että kaikki yksikkötestit eivät menisi läpi ja testitapaus menee silti läpi.
+
+Testiympäristö
+Tiedostonhallinnasta voimme nähdä kansiossa lupapiste/robot/common/, että robot frameworkille on tehty omat teardown ja initialize nimiset tiedostot. initialize-tiedostolla saamme testiympäristön rakennettua valmiiksi jokaiseen testiin, jotta jokainen testi alkaisi samasta pisteestä eikä sitä tarvitse tehdä itse joka kerta uudestaan. Teardown- tiedostolla saamme purettua testiympäristön turvallisesti alas muuttamatta mitään. Teardown on todella tärkeä ja se pitää muistaa tehdä jokaisen testin jälkeen, muuten se voi vaikuttaa jopa muiden testien tuloksiin.
+
+
+
+## initialize.robot
+”
+Initialize
+	  [Tags]  ie8
+	  Open browser to login page
+	  #Set integration proxy off
+”
+Tämä avaa selaimen ja ohjaa sen lupapisteen kirjautumis-sivulle.
+
+## Teardown.robot
+”
+
+Kill all browsers
+	  [Tags]  ie8
+	  Close all browsers
+”	
+Tämä sulkee kaikki mahdolliset avoimet selaimet.
+
+Tämänlainen tiedostonhallinta missä testikansiot ovat nimetty testinimillä selkeyttää projektia niin, että ihminen joka ei ole ollut projektissa mukana pystyy selkeästi navigoimaan tiedostoissa.
+tiedostosta lupapiste/test/lupapalvelu/security_test.clj voimme huomata, että kyseessä on ei toiminnallinen turvallisuustesti. Tässä testissä on testattu salasanan tarkistamista. Testissä on testattu voiko kirjautua laittamatta mitään salasanakenttään.
+
+
+## Vetuma
+testi vetuma_failure_itest.clj on myös todella tärkeä turvallisuuden kannalta. Tämä testi testaa sen mitä tapahtuu, jos kirjautumistiedot ovat viallisia. Yksi osa testistä on myös paluu takaisin vetuman tarkistuksesta.
+”
+(facts "Vetuma reject"
+	  (let [[params trid] (create-base-context)
+	        resp (vetuma-fake-respose params {"TRID" trid, "STATUS" "REJECTED"})]
+	    (fact "Redirects to error URL"
+	      resp => (partial redirects-to (get-in token-query [:query-params :error])))))
+“
+Tässä voimme nähdä mitä tapahtuu, jos salasana tai tunnus on ollut väärin. Sivu uudelleenohjaa käyttäjän error sivulle.
+
