@@ -27,12 +27,12 @@ Initialize
 Tämä avaa selaimen ja ohjaa sen lupapisteen kirjautumis-sivulle.
 
 ## Teardown.robot
-”
+> 
 
 Kill all browsers
 	  [Tags]  ie8
 	  Close all browsers
-”	
+> 	
 Tämä sulkee kaikki mahdolliset avoimet selaimet.
 
 Tämänlainen tiedostonhallinta missä testikansiot ovat nimetty testinimillä selkeyttää projektia niin, että ihminen joka ei ole ollut projektissa mukana pystyy selkeästi navigoimaan tiedostoissa.
@@ -41,12 +41,12 @@ tiedostosta lupapiste/test/lupapalvelu/security_test.clj voimme huomata, että k
 
 ## Vetuma
 testi vetuma_failure_itest.clj on myös todella tärkeä turvallisuuden kannalta. Tämä testi testaa sen mitä tapahtuu, jos kirjautumistiedot ovat viallisia. Yksi osa testistä on myös paluu takaisin vetuman tarkistuksesta.
-”
+> 
 (facts "Vetuma reject"
 	  (let [[params trid] (create-base-context)
 	        resp (vetuma-fake-respose params {"TRID" trid, "STATUS" "REJECTED"})]
 	    (fact "Redirects to error URL"
 	      resp => (partial redirects-to (get-in token-query [:query-params :error])))))
-“
+> 
 Tässä voimme nähdä mitä tapahtuu, jos salasana tai tunnus on ollut väärin. Sivu uudelleenohjaa käyttäjän error sivulle.
 
