@@ -1,4 +1,3 @@
-# Lupapalvelu selvitys
 
 ## Tässä on minun tekemäni selvitys lupapalvelu.fi-sivustosta
 
@@ -29,9 +28,9 @@ Tämä avaa selaimen ja ohjaa sen lupapisteen kirjautumis-sivulle.
 ## Teardown.robot
 > 
 
-Kill all browsers
+<Kill all browsers
 	  [Tags]  ie8
-	  Close all browsers
+	  Close all browsers>
 > 	
 Tämä sulkee kaikki mahdolliset avoimet selaimet.
 
@@ -41,6 +40,7 @@ tiedostosta lupapiste/test/lupapalvelu/security_test.clj voimme huomata, että k
 
 ## Vetuma
 testi vetuma_failure_itest.clj on myös todella tärkeä turvallisuuden kannalta. Tämä testi testaa sen mitä tapahtuu, jos kirjautumistiedot ovat viallisia. Yksi osa testistä on myös paluu takaisin vetuman tarkistuksesta.
+
 > 
 (facts "Vetuma reject"
 	  (let [[params trid] (create-base-context)
@@ -48,5 +48,6 @@ testi vetuma_failure_itest.clj on myös todella tärkeä turvallisuuden kannalta
 	    (fact "Redirects to error URL"
 	      resp => (partial redirects-to (get-in token-query [:query-params :error])))))
 > 
+
 Tässä voimme nähdä mitä tapahtuu, jos salasana tai tunnus on ollut väärin. Sivu uudelleenohjaa käyttäjän error sivulle.
 
