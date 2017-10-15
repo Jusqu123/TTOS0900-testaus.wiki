@@ -1,12 +1,12 @@
-
-## Tässä on minun tekemäni selvitys lupapalvelu.fi-sivustosta
-
 # Johdanto
 Tämä on selvitys Lupapiste.fi sivuston testausjärjestelyistä. Tämän selvityksen teossa ollaan käytetty apuna sivuston avointa lähdekoodia, mikä löytyy osoitteesta https://github.com/lupapiste/lupapiste. Tämä on minulle ensimmäinen kerta, kun tutkin valmista lähdekoodia testauksen näkökulmasta. Selvityksen on tehnyt Juuso Jokio.
+## Testiympäristö 
+Päätoiminen palvelin, jota testauksessa käytetty on http://localhost:8000. Lisäksi päätoiminen selain, millä testit ovat ajettu on Mozilla firefox. Testauksessa käytetyt työvälineet ovat olleet Robot Framework, sekä clojure ohjelmistokieli käyttäen niiden omaa testikirjastoa.
 
 ## Robot framework
 
 Lupapiste.fi –sivuston testauksessa on käytetty robot framework nimistä automaatio testaustyökalua. Tällä työkalulla on saatu tehtyä testitapauksia 44 kappaletta. Näissä testeissä on myös käytetty Selenium2Library- nimistä kirjastoa. common_resource.robot tiedostosta näkyy, että testauksessa käytetty selain on ollut Mozilla Firefox, sekä palvelin on toiminnassa osoitteessa http://localhost:8000. Tämän voimme päätellä muuttujista mitkä ovat kirjattu tiedostossa ensimmäisenä. Tämä tiedosto on yksi tärkeimmistä tiedostoista automaatiotestauksessa, sillä tänne tehdyt avainsanat toimivat kaikissa testeissä, kunhan niihin viitataan tiedoston alussa. Avainsanat kirjoitetaan resource tiedostoon, josta jokaiselle avainsanalle tehdään oma toiminnallisuus. Tämän ansiosta testaus nopeutuu, kun samoja asioita ei tarvitse kirjoittaa moneen kertaan, vaan pystyy suorittamaan halutun testin pelkän avainsanan avulla.
+
 
 ## Testitapaus Login ja Logout
  Robot kansioon sisällä on eritelty testitapauksia eri kansioihin. Esimerkiksi login kansion sisällä on kaksi eri yksikkötestiä, jotka on koottu login nimiseen testitapaukseen. Login-kansio sisältää login ja logout testit, sekä wordpressin kautta kirjautumisen. Näissä testeissä testataan, miten kirjautuminen tapahtuu ja robot frameworkin ansiosta sitä ei tarvitse manuaalisesti itse testata vaan tämä tapahtuu automaattisesti. Testissä myös kokeillaan laittamaan vääriä arvoja salasana ja käyttäjä -kenttiin. Testin lopussa tapahtuu teardown. Testin lopussa siivotaan kaikki tehdyt muutokset ja palautetaan sivu siihen tilaan mikä se oli ennen testaamisen alkua. Testin suorittamisen jälkeen robot framework tekee tiedoston, mihin on kirjattu testien tulokset. Testit kirjataan yksikkötestien mukaan joko hyväksytty tai hylätty leimalla. Testin lopussa testitapaus hyväksytään tai hylätään. Testitapaus voidaan hyväksyä, vaikka jotkut yksikkötestit olisivat saaneet arvosanan hylätty. Onkin tavallista, että kaikki yksikkötestit eivät menisi läpi ja testitapaus menee silti läpi.
@@ -72,4 +72,7 @@ Esimerkiksi alhaalla olevassa testissä näemme, miten helppoa is makroa on käy
     `false`
 
 
+## Selvitystehtävän tiivistelmä
+
+Lupapiste.fi sivuston selvityksessä selvisi, että testausta on tehty projektin teon ohessa. Ehdottomasti suurin osa dokumentoidusta testauksesta sisältää pelkästään robot frameworkkia. Robot frameworkin dokumentointi oli todella hyvä ja selkeä. Koulussa olemme käyneet yksikkötestausta testlinkin kautta. Näin ollen nämä Clojurella tehdyt testaukset olivat alussa todella epäselvät.  Perehdyin kyseessä olevaan testaustyökaluun demon kautta. Tutkimisen jälkeen ohjelmistokieli aukesi minulle paremmin. Tämän jälkeen pystyin kirjoittamaan projektissa käytetystä ohjelmistokielestä selkeämmin. Minkäänlaista hyväksyntätestausta en tiedostoista kuitenkaan löytänyt. Hyväksyntätestaus on kuitenkin todella tärkeässä osassa sivuston julkaisua. Tämän vuoksi sen tulisikin löytyä testauskansiosta ilman ongelmia.  Myöskään vikatietokantoja ei tiedostojen seasta löytynyt. Testien etsiminen muiden tiedostojen seasta oli sekavaa ja aiheutti kirjoittamisen ongelmalliseksi. Toki etsiminen githubin sisällä oli selkeää vain robot frameworkin kohdalla. Muiden tiedostojen kanssa vaikutti, että kaikki muut testaukseen liittyvät olivat vain tungettu yhteen kansioon. Selvitys olisi ollut sujuvampi tehdä, jos ei olisi tarvinnut etsiä tiedostoja lähdekoodin seasta.
 
