@@ -38,7 +38,7 @@ tiedostosta lupapiste/test/lupapalvelu/security_test.clj voimme huomata, että k
 
 
 ## Vetuma
-testi vetuma_failure_itest.clj on myös todella tärkeä turvallisuuden kannalta. Tämä testi testaa sen mitä tapahtuu, jos kirjautumistiedot ovat viallisia. Yksi osa testistä on myös paluu takaisin vetuman tarkistuksesta.
+Tiedosto vetuma_failure_itest.clj on myös todella tärkeä turvallisuuden kannalta. Tässä voimme nähdä sen mitä pitäisi tapahtua silloin kun kirjautumistiedot ovat viallisia. Tiedosto sisältää myös kohdat joilla voi palata takaisin edelliselle sivulle tai jos on tapahtunut jonkinlainen virhe.
 
 `(facts "Vetuma reject"`
 	  `(let [[params trid] (create-base-context)`
@@ -75,4 +75,6 @@ Esimerkiksi alhaalla olevassa testissä näemme, miten helppoa is makroa on käy
 ## Selvitystehtävän tiivistelmä
 
 Lupapiste.fi sivuston selvityksessä selvisi, että testausta on tehty projektin teon ohessa. Ehdottomasti suurin osa dokumentoidusta testauksesta sisältää pelkästään robot frameworkkia. Robot frameworkin dokumentointi oli todella hyvä ja selkeä. Koulussa olemme käyneet yksikkötestausta testlinkin kautta. Näin ollen nämä Clojurella tehdyt testaukset olivat alussa todella epäselvät.  Perehdyin kyseessä olevaan testaustyökaluun demon kautta. Tutkimisen jälkeen ohjelmistokieli aukesi minulle paremmin. Tämän jälkeen pystyin kirjoittamaan projektissa käytetystä ohjelmistokielestä selkeämmin. Minkäänlaista hyväksyntätestausta en tiedostoista kuitenkaan löytänyt. Hyväksyntätestaus on kuitenkin todella tärkeässä osassa sivuston julkaisua. Tämän vuoksi sen tulisikin löytyä testauskansiosta ilman ongelmia.  Myöskään vikatietokantoja ei tiedostojen seasta löytynyt. Testien etsiminen muiden tiedostojen seasta oli sekavaa ja aiheutti kirjoittamisen ongelmalliseksi. Toki etsiminen githubin sisällä oli selkeää vain robot frameworkin kohdalla. Muiden tiedostojen kanssa vaikutti, että kaikki muut testaukseen liittyvät olivat vain tungettu yhteen kansioon. Selvitys olisi ollut sujuvampi tehdä, jos ei olisi tarvinnut etsiä tiedostoja lähdekoodin seasta.
+
+
 
