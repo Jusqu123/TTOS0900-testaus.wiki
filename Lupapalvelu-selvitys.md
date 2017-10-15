@@ -18,10 +18,10 @@ Tiedostonhallinnasta voimme nähdä kansiossa lupapiste/robot/common/, että rob
 
 ## initialize.robot
 ”
-Initialize
+<Initialize
 	  [Tags]  ie8
 	  Open browser to login page
-	  #Set integration proxy off
+	  #Set integration proxy off>
 ”
 Tämä avaa selaimen ja ohjaa sen lupapisteen kirjautumis-sivulle.
 
