@@ -3,7 +3,7 @@
 ## Tässä on minun tekemäni selvitys lupapalvelu.fi-sivustosta
 
 # Johdanto
-Tämä on selvitys Lupapiste.fi sivuston testausjärjestelyistä. Tämän selvityksen teossa ollaan käytetty apuna sivuston avointa lähdekoodia, mikä löytyy osoitteesta https://github.com/lupapiste/lupapiste. Selvityksen on tehnyt Juuso Jokio.
+Tämä on selvitys Lupapiste.fi sivuston testausjärjestelyistä. Tämän selvityksen teossa ollaan käytetty apuna sivuston avointa lähdekoodia, mikä löytyy osoitteesta https://github.com/lupapiste/lupapiste. Tämä on minulle ensimmäinen kerta, kun tutkin valmista lähdekoodia testauksen näkökulmasta. Selvityksen on tehnyt Juuso Jokio.
 
 ## Robot framework
 
