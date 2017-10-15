@@ -23,15 +23,16 @@ Tiedostonhallinnasta voimme nähdä kansiossa lupapiste/robot/common/, että rob
 	  Open browser to login page
 	  #Set integration proxy off>
 ”
+
 Tämä avaa selaimen ja ohjaa sen lupapisteen kirjautumis-sivulle.
 
 ## Teardown.robot
-> 
+
 
 <Kill all browsers
 	  [Tags]  ie8
 	  Close all browsers>
-> 	
+	
 Tämä sulkee kaikki mahdolliset avoimet selaimet.
 
 Tämänlainen tiedostonhallinta missä testikansiot ovat nimetty testinimillä selkeyttää projektia niin, että ihminen joka ei ole ollut projektissa mukana pystyy selkeästi navigoimaan tiedostoissa.
@@ -41,7 +42,7 @@ tiedostosta lupapiste/test/lupapalvelu/security_test.clj voimme huomata, että k
 ## Vetuma
 testi vetuma_failure_itest.clj on myös todella tärkeä turvallisuuden kannalta. Tämä testi testaa sen mitä tapahtuu, jos kirjautumistiedot ovat viallisia. Yksi osa testistä on myös paluu takaisin vetuman tarkistuksesta.
 
-> 
+>
 (facts "Vetuma reject"
 	  (let [[params trid] (create-base-context)
 	        resp (vetuma-fake-respose params {"TRID" trid, "STATUS" "REJECTED"})]
